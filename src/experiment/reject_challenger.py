@@ -10,11 +10,13 @@ just unlabelled). The champion is left untouched.
 import dagshub
 import mlflow
 
-from utils.mlflow_utils import CHALLENGER, get_run_by_stage, reject_challenger
+from utils.mlflow_utils import CHALLENGER, get_run_by_stage, reject_challenger,initialize_dagshub
 
 # initialize dagshub and mlflow
-dagshub.init(repo_owner='Naman12769', repo_name='llmops-rag-app', mlflow=True)
-mlflow.set_tracking_uri("https://dagshub.com/Naman12769/llmops-rag-app.mlflow")
+# dagshub.init(repo_owner='Naman12769', repo_name='llmops-rag-app', mlflow=True)
+# mlflow.set_tracking_uri("https://dagshub.com/Naman12769/llmops-rag-app.mlflow")
+
+initialize_dagshub()
 
 experiment_id = mlflow.get_experiment_by_name("rag-app").experiment_id
 
