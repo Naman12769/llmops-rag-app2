@@ -20,6 +20,7 @@ from langchain_google_genai import (
 
 from langfuse import get_client
 from dotenv import load_dotenv
+from langchain_core.documents import Document
 
 # load the api keys
 load_dotenv()
@@ -95,7 +96,7 @@ from langgraph.graph import StateGraph,START,END
 
 class RAGState(TypedDict):
     query: str
-    retrieved_docs: list[str]
+    retrieved_docs: list[Document]
     context: str
     prompt: ChatPromptTemplate
     response: str
@@ -104,8 +105,10 @@ class RAGState(TypedDict):
 def retrieval(state:RAGState)->dict:
     query=state["query"]
     retrieved_docs=retriever.invoke(query)
-    state["retrieved_docs"]=[doc.page_content for doc in retrieved_docs]
-    state["context"]="\n\n".join(state["retrieved_docs"])
+    state["retrieved_docs"]=[doc for doc in retrieved_docs]
+    state["context"]="\n\n".join(
+        doc.page_content for doc in retrieved_docs
+    )
     return {"retrieved_docs":state["retrieved_docs"],"context":state["context"]}
 
 def augmentation(state:RAGState)->dict:
@@ -138,3 +141,5 @@ graph=graph_builder.compile()
 
 
 
+# response=graph.invoke({"query":"what is llm"})
+# print(response)

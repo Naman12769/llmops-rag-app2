@@ -1,0 +1,50 @@
+{
+  "992598ca-8d71-4a8f-916a-1e96add1ff24": {
+    "id": "992598ca-8d71-4a8f-916a-1e96add1ff24",
+    "name": "Royal Challengers Bangalore Owner",
+    "created_at": "2026-12-07T11:43:34.244002",
+    "is_named": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "who is the owner of rcb"
+      },
+      {
+        "role": "assistant",
+        "content": "I couldn't produce a fully reliable answer to that question. Could you rephrase it or ask something more specific? "
+      },
+      {
+        "role": "user",
+        "content": "There are 7 tables. And to read this 7 tables,\nAnalyze it, process it and then take out the analysis, how much time will it take?\nQuick answers everyone.\n2, 2, 3 working days, 1 week, reading data, 10 hours, 10 minutes, 4 to 5 hours.\nPerfect. Okay.\nIt takes only this much time. Right?\nSo, now, we will do the same work which is my business requirement.\nLet me do one thing. I will share the whole screen.\nRight? So, now, what we will do today is"
+      },
+      {
+        "role": "assistant",
+        "content": "4 to 5 hours. "
+      },
+      {
+        "role": "user",
+        "content": "what you cover in excel"
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the provided context, the aspects covered in Excel are formulas, data cleaning, data transformation, EDA (Exploratory Data Analysis), and VBA macros formatting (which is considered part of data cleaning). "
+      }
+    ]
+  },
+  "4f3a88a2-8dd7-4ae9-9c6c-672f122d8834": {
+    "id": "4f3a88a2-8dd7-4ae9-9c6c-672f122d8834",
+    "name": "Large Language Models Explained",
+    "created_at": "2026-12-07T11:45:06.097443",
+    "is_named": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "what is llm"
+      },
+      {
+        "role": "assistant",
+        "content": "Based on the provided context, LLM is made by meeting different experts. When you give a query to an LLM, it does not bring full energy; instead, it only brings that energy (or parameters) needed to solve that particular query. "
+      }
+    ]
+  }
+}

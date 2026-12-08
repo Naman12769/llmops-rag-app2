@@ -99,7 +99,7 @@ def generate_evaluation_dataset():
       input=golden.input,
       actual_output=final_state.get("response"),
       expected_output=golden.expected_output,
-      retrieval_context=[doc for doc in final_state.get("retrieved_docs")]
+      retrieval_context=[doc.page_content for doc in final_state.get("retrieved_docs")]
     )
 
     eval_dataset.add_test_case(test_case)
