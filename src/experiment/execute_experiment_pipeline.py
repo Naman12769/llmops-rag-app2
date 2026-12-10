@@ -94,7 +94,7 @@ if __name__=="__main__":
   # initialize dagshub
   dagshub.init(repo_owner='Naman12769', repo_name='llmops-rag-app', mlflow=True)
   mlflow.set_tracking_uri("https://dagshub.com/Naman12769/llmops-rag-app.mlflow")
-  # initialize_dagshub()
+  initialize_dagshub()
   mlflow.set_experiment("rag-app")
 
   logger=logging.getLogger(name="MLFLOW LOGGER")
