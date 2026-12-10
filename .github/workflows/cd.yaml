@@ -26,7 +26,7 @@ jobs:
   build-and-push:
     name: Build & Push image to ECR
     runs-on: ubuntu-latest
-    if: ${{ github.event_name=="workflow_dispatch" || github.event.workflow_run.conclusion=="success" }}
+    if: ${{ github.event_name=='workflow_dispatch' || github.event.workflow_run.conclusion=='success' }}
     timeout-minutes: 30
     steps:
       - name: Check out the promoted commit
@@ -68,7 +68,7 @@ jobs:
           secrets: |
             gemini_api_key=${{secrets.GEMINI_API_KEY}}
           tags: |
-            ${{steps.login-ecr.outputs.registry}}/${{env.ECR_API_REPOSITORY}}:${{steps.vars.output.sha}}
+            ${{steps.login-ecr.outputs.registry}}/${{env.ECR_API_REPOSITORY}}:${{steps.vars.outputs.sha}}
             ${{steps.login-ecr.outputs.registry}}/${{env.ECR_API_REPOSITORY}}:latest
 
       - name: Build & push frontend image
@@ -80,7 +80,7 @@ jobs:
           secrets: |
             gemini_api_key=${{secrets.GEMINI_API_KEY}}
           tags: |
-            ${{steps.login-ecr.outputs.registry}}/${{env.ECR_FRONTEND_REPOSITORY}}:${{steps.vars.output.sha}}
+            ${{steps.login-ecr.outputs.registry}}/${{env.ECR_FRONTEND_REPOSITORY}}:${{steps.vars.outputs.sha}}
             ${{steps.login-ecr.outputs.registry}}/${{env.ECR_FRONTEND_REPOSITORY}}:latest
 
 
