@@ -21,7 +21,7 @@ env:
   AWS_REGION: us-east-1
   ECR_API_REPOSITORY: campusx-rag-api
   ECR_FRONTEND_REPOSITORY: campusx-rag-frontend
-  DEPLOY_BUCKET: campusx-rag-codedeploy
+  DEPLOY_BUCKET: campusx-rag-codedeploy-2
   CODEDEPLOY_APP: campusx-rag
   CODEDEPLOY_GROUP: campusx-rag-dg
 
@@ -109,6 +109,7 @@ jobs:
 
       - name: Assemble the CodeDeploy revision bundle
         run: |
+          aws sts get-caller-identity
           set -euo pipefail
           mkdir -p bundle/scripts
           cp deploy/codedeploy/appspec.yml bundle/
