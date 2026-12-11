@@ -4,7 +4,7 @@ rag_app:
   llm: gemini-2.5-flash
   embedding_model: gemini-embedding-001
   embedding_dimensions: 3072
-  chunk_size: 270
+  chunk_size: 300
   chunk_overlap: 30
   tokenizer_encoding: o200k_base
   collection_name: rag_demo2
